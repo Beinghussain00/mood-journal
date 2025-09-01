@@ -1,0 +1,18 @@
+-- Run this to create DB and table
+CREATE DATABASE IF NOT EXISTS mood_journal CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE mood_journal;
+
+CREATE TABLE IF NOT EXISTS entries (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  content TEXT NOT NULL,
+  sentiment_label VARCHAR(64) NULL,
+  emotions_json JSON NULL,
+  joy DECIMAL(5,4) NULL,
+  sadness DECIMAL(5,4) NULL,
+  anger DECIMAL(5,4) NULL,
+  fear DECIMAL(5,4) NULL,
+  neutral DECIMAL(5,4) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

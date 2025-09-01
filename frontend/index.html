@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mood Journal – AI-Powered Emotion Tracker</title>
+  <link rel="stylesheet" href="static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🧠 Mood Journal – AI Emotion Tracker</h1>
+    <p class="tagline">Track your emotions over time. SDG 3 – Good Health and Well-being.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Write a Journal Entry</h2>
+      <form id="entry-form">
+        <label>Title <input type="text" id="title" required placeholder="A short title" /></label>
+        <label>Entry <textarea id="content" rows="5" placeholder="How are you feeling today?" required></textarea></label>
+        <button type="submit">Save Entry</button>
+        <button type="button" id="reset-btn" class="secondary">Reset</button>
+      </form>
+      <div id="form-status" class="status"></div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Your Entries</h2>
+        <div id="entries"></div>
+      </div>
+
+      <div class="card">
+        <h2>Mood Trends</h2>
+        <canvas id="moodChart"></canvas>
+        <p class="muted">Shows average emotion scores by entry date.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Built with Flask, MySQL, Hugging Face & Chart.js</small>
+  </footer>
+
+  <script src="static/script.js"></script>
+</body>
+</html>
